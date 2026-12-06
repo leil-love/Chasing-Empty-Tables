@@ -1095,3 +1095,27 @@ img {
     display: block;
     color: #9F2638;
 }
+/* =========================================
+   HOMEPAGE EDITABLE HEADING
+   ========================================= */
+
+.hero h1 .heading-normal {
+    display: block;
+    color: #3D2630;
+}
+
+.hero h1 .heading-highlight {
+    display: block;
+    color: #9F2638;
+}
+
+/* Keep heading spacing consistent */
+.hero h1 {
+    line-height: 1.15;
+}
+
+.hero h1 .heading-normal,
+.hero h1 .heading-highlight {
+    margin: 0;
+    padding: 0;
+}
