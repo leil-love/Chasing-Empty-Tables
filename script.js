@@ -1,12 +1,117 @@
-
 /* =========================================
    CHASING EMPTY TABLES
    Main JavaScript
    ========================================= */
 
-/* MOBILE NAVIGATION */
+const WEBSITE_EDITOR_URL =
+    "https://script.google.com/macros/s/AKfycbxdeePbVN9myO5wV7F57-naMw9N9HOzql3Tz9xOe3u2NOHwuJNdMwYQoZx1ZJTDwjIpCA/exec";
+
+
+/* =========================================
+   WEBSITE EDITOR CONTENT
+   ========================================= */
+
+function loadWebsiteContent() {
+    const callbackName = "receiveWebsiteContent";
+
+    window[callbackName] = function (content) {
+        if (!content || typeof content !== "object") return;
+
+        /* HOME HEADING */
+        const homeHeading = document.querySelector("[data-home-heading]");
+
+        if (homeHeading && content.home_heading !== undefined) {
+            const headingText = String(content.home_heading)
+                .replace(/^\s*#\s*/, "")
+                .trim();
+
+            const headingParts = headingText.split("|");
+            const normalText = headingParts[0].trim();
+            const highlightedText = headingParts.slice(1).join("|").trim();
+
+            const normalElement = homeHeading.querySelector(".heading-normal");
+            const highlightElement = homeHeading.querySelector(".heading-highlight");
+
+            if (normalElement) normalElement.textContent = normalText;
+            if (highlightElement) {
+                highlightElement.textContent = highlightedText;
+            }
+        }
+
+        /* OTHER EDITABLE TEXT */
+        document.querySelectorAll("[data-content-key]").forEach(element => {
+            const key = element.dataset.contentKey;
+
+            if (key === "home_heading") return;
+            if (content[key] === undefined) return;
+
+            if (
+                element.tagName === "INPUT" ||
+                element.tagName === "TEXTAREA"
+            ) {
+                element.value = content[key];
+            } else if (key === "home_campaign") {
+                const campaignText = String(content[key]);
+                const parts = campaignText.split("|");
+
+                element.textContent = "";
+
+                const firstLine = document.createTextNode(
+                    (parts[0] || "").trim()
+                );
+
+                element.appendChild(firstLine);
+
+                if (parts.length > 1) {
+                    const lineBreak = document.createElement("br");
+                    const secondLine = document.createElement("span");
+
+                    secondLine.textContent = parts.slice(1).join("|").trim();
+
+                    element.appendChild(lineBreak);
+                    element.appendChild(secondLine);
+                }
+            } else {
+                element.textContent = content[key];
+            }
+        });
+
+        /* EDITABLE BACKGROUND IMAGES */
+        document.querySelectorAll("[data-image-key]").forEach(element => {
+            const key = element.dataset.imageKey;
+            const imageUrl = content[key];
+
+            if (imageUrl && String(imageUrl).trim() !== "") {
+                element.style.backgroundImage =
+                    `url("${String(imageUrl).trim()}")`;
+            }
+        });
+    };
+
+    const script = document.createElement("script");
+
+    script.src =
+        WEBSITE_EDITOR_URL +
+        "?action=content&callback=" +
+        callbackName +
+        "&_=" +
+        Date.now();
+
+    script.onerror = function () {
+        console.warn("Website Editor content could not be loaded.");
+    };
+
+    document.head.appendChild(script);
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+   ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    loadWebsiteContent();
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
@@ -20,9 +125,11 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+
     /* ACTIVE NAVIGATION LINK */
 
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    const currentPage =
+        window.location.pathname.split("/").pop() || "index.html";
 
     document.querySelectorAll(".nav-links a").forEach(link => {
         const linkPage = link.getAttribute("href");
@@ -34,11 +141,13 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+
     /* CLICKABLE TABS */
 
     document.querySelectorAll("[data-tab-group]").forEach(group => {
 
         const buttons = group.querySelectorAll("[data-tab]");
+
         const panels = document.querySelectorAll(
             `[data-tab-panel-group="${group.dataset.tabGroup}"]`
         );
@@ -55,13 +164,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 button.classList.add("active");
 
                 panels.forEach(panel => {
-                    panel.hidden = panel.dataset.tabPanel !== selectedTab;
+                    panel.hidden =
+                        panel.dataset.tabPanel !== selectedTab;
                 });
 
             });
         });
 
     });
+
 
     /* CHART / TABLE SWITCHING */
 
@@ -78,11 +189,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const selectedView = button.dataset.view;
 
-                buttons.forEach(item => item.classList.remove("active"));
+                buttons.forEach(item => {
+                    item.classList.remove("active");
+                });
+
                 button.classList.add("active");
 
                 target.querySelectorAll("[data-content-view]").forEach(view => {
-                    view.hidden = view.dataset.contentView !== selectedView;
+                    view.hidden =
+                        view.dataset.contentView !== selectedView;
                 });
 
             });
@@ -90,6 +205,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
+
 
     /* REVEAL ANIMATIONS */
 
@@ -120,6 +236,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
+
 
     /* CURRENT YEAR */
 
@@ -214,7 +331,9 @@ function getOccupancyData(day = "mean") {
 
 }
 
+
 function getDiningDurationGrouped() {
+
     return [
         { label: "10–15 min", frequency: 12 },
         { label: "15–20 min", frequency: 7 },
@@ -224,9 +343,12 @@ function getDiningDurationGrouped() {
         { label: "35–40 min", frequency: 1 },
         { label: "40–45 min", frequency: 4 }
     ];
+
 }
 
+
 function getWaitingTimeGrouped() {
+
     return [
         { label: "0–4 min", frequency: 16 },
         { label: "4–8 min", frequency: 23 },
@@ -234,143 +356,5 @@ function getWaitingTimeGrouped() {
         { label: "12–16 min", frequency: 2 },
         { label: "16–20 min", frequency: 1 }
     ];
-}
-
-
-/* =========================================
-   WEBSITE EDITOR CONNECTION
-   Loads saved content from Google Apps Script
-   ========================================= */
-
-const WEBSITE_EDITOR_URL =
-    "https://script.google.com/macros/s/AKfycbxdeePbVN9myO5wV7F57-naMw9N9HOzql3Tz9xOe3u2NOHwuJNdMwYQoZx1ZJTDwjIpCA/exec";
-
-
-/* FORMAT SPECIAL HEADINGS */
-
-function updateWebsiteText(element, key, value) {
-
-    // These two headings use | to separate the highlighted text.
-    if (key === "home_heading" || key === "home_campaign") {
-
-        const parts = String(value).split("|");
-        const firstPart = parts[0] || "";
-        const secondPart = parts.slice(1).join("|") || "";
-
-        // Find the existing highlighted span in the HTML.
-        const highlightedSpan = element.querySelector("span");
-
-        if (highlightedSpan) {
-
-            // Preserve the existing HTML and its styling.
-            let firstTextNode = Array.from(element.childNodes)
-                .find(node => node.nodeType === Node.TEXT_NODE);
-
-            if (!firstTextNode) {
-                firstTextNode = document.createTextNode("");
-                element.insertBefore(firstTextNode, highlightedSpan);
-            }
-
-            firstTextNode.nodeValue = firstPart;
-            highlightedSpan.textContent = secondPart;
-
-        } else {
-            // Fallback if the original HTML has no highlighted span.
-            element.textContent = firstPart + secondPart;
-        }
-
-        return;
-    }
-
-    // Normal editable text.
-    if (
-        element.tagName === "INPUT" ||
-        element.tagName === "TEXTAREA"
-    ) {
-        element.value = value;
-    } else {
-        element.textContent = value;
-    }
 
 }
-
-
-function loadWebsiteContent() {
-
-    const callbackName =
-        "websiteContentCallback_" + Date.now();
-
-    const script = document.createElement("script");
-
-    window[callbackName] = function(content) {
-
-        if (!content || typeof content !== "object") {
-            console.warn("Website content could not be loaded.");
-            delete window[callbackName];
-            script.remove();
-            return;
-        }
-
-        /* UPDATE EDITABLE TEXT */
-
-        document.querySelectorAll("[data-content-key]")
-            .forEach(element => {
-
-                const key = element.dataset.contentKey;
-
-                if (content[key] === undefined) return;
-
-                updateWebsiteText(element, key, content[key]);
-
-            });
-
-
-        /* UPDATE EDITABLE IMAGES */
-
-        document.querySelectorAll("[data-image-key]")
-            .forEach(element => {
-
-                const key = element.dataset.imageKey;
-                const imageUrl = content[key];
-
-                if (!imageUrl) return;
-
-                if (element.tagName === "IMG") {
-                    element.src = imageUrl;
-                } else {
-                    element.style.backgroundImage =
-                        `url("${imageUrl}")`;
-                }
-
-            });
-
-
-        /* REMOVE TEMPORARY JSONP CALLBACK */
-
-        delete window[callbackName];
-        script.remove();
-
-        console.log("Website content loaded successfully.");
-
-    };
-
-
-    script.onerror = function() {
-        console.error("Unable to connect to the Website Editor.");
-        delete window[callbackName];
-        script.remove();
-    };
-
-
-    script.src =
-        WEBSITE_EDITOR_URL +
-        "?action=content&callback=" +
-        callbackName;
-
-    document.body.appendChild(script);
-
-}
-
-
-// Load saved content when the page is ready
-document.addEventListener("DOMContentLoaded", loadWebsiteContent);
