@@ -1,3 +1,4 @@
+
 /* =========================================
    CHASING EMPTY TABLES
    Main JavaScript
@@ -26,15 +27,31 @@ function loadWebsiteContent() {
                 .trim();
 
             const headingParts = headingText.split("|");
-            const normalText = headingParts[0].trim();
-            const highlightedText = headingParts.slice(1).join("|").trim();
 
-            const normalElement = homeHeading.querySelector(".heading-normal");
-            const highlightElement = homeHeading.querySelector(".heading-highlight");
+            const normalElement =
+                homeHeading.querySelector(".heading-normal");
 
-            if (normalElement) normalElement.textContent = normalText;
+            const highlightElement =
+                homeHeading.querySelector(".heading-highlight");
+
+            if (normalElement) {
+                normalElement.textContent = headingParts[0].trim();
+                normalElement.style.setProperty(
+                    "color",
+                    "#343033",
+                    "important"
+                );
+            }
+
             if (highlightElement) {
-                highlightElement.textContent = highlightedText;
+                highlightElement.textContent =
+                    headingParts.slice(1).join("|").trim();
+
+                highlightElement.style.setProperty(
+                    "color",
+                    "#9F2638",
+                    "important"
+                );
             }
         }
 
@@ -56,17 +73,16 @@ function loadWebsiteContent() {
 
                 element.textContent = "";
 
-                const firstLine = document.createTextNode(
-                    (parts[0] || "").trim()
+                element.appendChild(
+                    document.createTextNode((parts[0] || "").trim())
                 );
-
-                element.appendChild(firstLine);
 
                 if (parts.length > 1) {
                     const lineBreak = document.createElement("br");
                     const secondLine = document.createElement("span");
 
-                    secondLine.textContent = parts.slice(1).join("|").trim();
+                    secondLine.textContent =
+                        parts.slice(1).join("|").trim();
 
                     element.appendChild(lineBreak);
                     element.appendChild(secondLine);
