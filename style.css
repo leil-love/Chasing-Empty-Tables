@@ -930,9 +930,163 @@ img {
     font-size: 10px;
 }
 
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--warm-white);
+        padding: 20px 5%;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 70px;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-decoration {
+        margin-top: 15px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .logo {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 60px 6%;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .stats-section,
+    .explore-section {
+        padding: 65px 6%;
+    }
+
+    .stats-grid,
+    .feature-grid,
+    .data-grid,
+    .info-grid,
+    .about-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 25px;
+    }
+
+    .feature-image {
+        height: 150px;
+    }
+
+    .campaign-section {
+        padding: 60px 7%;
+    }
+
+    .campaign-decoration {
+        font-size: 130px;
+        right: 0;
+    }
+
+    .footer-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-school {
+        text-align: left;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .page-hero {
+        padding: 50px 6%;
+    }
+
+    .page-content {
+        padding: 45px 0 65px;
+    }
+
+    .data-panel {
+        padding: 20px;
+    }
+
+    .hero[data-image-key="home_banner_image"] {
+        background-position: center;
+    }
+
+    .hero[data-image-key="home_banner_image"]::before {
+        background: rgba(250, 249, 246, 0.88);
+    }
+}
 
 /* =========================================
-   FIXED HOMEPAGE HEADING COLORS
+   HOMEPAGE EDITABLE HEADING COLORS
    ========================================= */
 
 .hero h1 > .heading-normal {
