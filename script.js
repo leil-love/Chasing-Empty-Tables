@@ -60,13 +60,19 @@ function loadWebsiteContent() {
             const key = element.dataset.contentKey;
 
             if (key === "home_heading") return;
-            if (content[key] === undefined) return;
+            if (content[key] === undefined || content[key] === null) return;
+
+            // Keep the original HTML text if the editor field is empty
+            const savedText = String(content[key]).trim();
+
+            if (savedText === "") return;
 
             if (
                 element.tagName === "INPUT" ||
                 element.tagName === "TEXTAREA"
             ) {
                 element.value = content[key];
+
             } else if (key === "home_campaign") {
                 const campaignText = String(content[key]);
                 const parts = campaignText.split("|");
@@ -87,6 +93,7 @@ function loadWebsiteContent() {
                     element.appendChild(lineBreak);
                     element.appendChild(secondLine);
                 }
+
             } else {
                 element.textContent = content[key];
             }
