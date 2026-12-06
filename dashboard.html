@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Data | Chasing Empty Tables</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-mark">C</span>
+            <span>Chasing Empty Tables</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html" class="active">Explore Data</a></li>
+            <li><a href="infographics.html">Infographics</a></li>
+            <li><a href="about.html">About</a></li>
+            <li>
+                <a href="https://script.google.com/macros/s/AKfycbwMl2fZsjFRRVrqg-R_nwfHPj68GMEkQ9dRDG7wfgugnxSi9R6YGszTgzZGE_MHedhg/exec"
+                   target="_blank" rel="noopener noreferrer" class="nav-tracker">
+                    Table Tracker ↗
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="page-hero">
+        <span class="eyebrow">DATA EXPLORATION</span>
+        <h1>Explore the Data.</h1>
+        <p>
+            Discover what the numbers reveal about table occupancy,
+            dining duration, and students' waiting time at the
+            Gabriela Silang Building Canteen.
+        </p>
+    </section>
+
+    <section class="page-content">
+
+        <div class="dashboard-intro">
+            <span class="eyebrow">THE DATA DASHBOARD</span>
+            <h2>What does the dining experience look like?</h2>
+            <p>
+                Select a category below to explore the collected data.
+                Each section provides visual summaries and detailed statistics.
+            </p>
+        </div>
+
+        <!-- MAIN NAVIGATION TABS -->
+        <div class="dashboard-tabs" data-tab-group="dashboard">
+            <button class="tab-button active" data-tab="overview">Overview</button>
+            <button class="tab-button" data-tab="occupancy">Table Occupancy</button>
+            <button class="tab-button" data-tab="duration">Dining Duration</button>
+            <button class="tab-button" data-tab="waiting">Waiting Time</button>
+        </div>
+
+
+        <!-- OVERVIEW -->
+        <div data-tab-panel-group="dashboard" data-tab-panel="overview">
+
+            <div class="data-panel">
+                <span class="eyebrow">QUICK OVERVIEW</span>
+                <h3>The dining space at a glance</h3>
+                <p>
+                    The dashboard presents observations from four days
+                    and survey responses from 50 student diners.
+                </p>
+
+                <div class="data-grid">
+                    <div class="data-stat">
+                        <span>Total Dining Tables</span>
+                        <strong>37</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Survey Respondents</span>
+                        <strong>50</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Observation Days</span>
+                        <strong>4</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Highest Mean Occupancy</span>
+                        <strong>36.75</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Average Dining Duration</span>
+                        <strong>22.62 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Average Waiting Time</span>
+                        <strong>5.42 min</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-panel">
+                <h3>What do the results tell us?</h3>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Table Occupancy</h3>
+                        <p>
+                            The highest mean occupancy was recorded at
+                            12:00 PM, when an average of 36.75 out of
+                            37 tables were occupied.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Dining Duration</h3>
+                        <p>
+                            The most common dining duration was
+                            30 minutes, reported by 16 respondents
+                            or 32% of the survey participants.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Waiting Time</h3>
+                        <p>
+                            Five minutes was the most frequently
+                            reported waiting time, accounting for
+                            20 respondents or 40%.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Peak Hours</h3>
+                        <p>
+                            High occupancy was observed from
+                            11:40 AM to 12:30 PM, indicating a
+                            busy lunch period.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- TABLE OCCUPANCY -->
+        <div data-tab-panel-group="dashboard" data-tab-panel="occupancy" hidden>
+
+            <div class="data-panel">
+                <span class="eyebrow">OBSERVATION DATA</span>
+                <h3>Table Occupancy</h3>
+                <p>
+                    Explore how many of the 37 dining tables were
+                    occupied during each observation period.
+                </p>
+
+                <div class="filter-group">
+                    <label for="occupancyDay">Select observation:</label>
+                    <select id="occupancyDay">
+                        <option value="mean">Four-day Mean</option>
+                        <option value="1">Day 1</option>
+                        <option value="2">Day 2</option>
+                        <option value="3">Day 3</option>
+                        <option value="4">Day 4</option>
+                    </select>
+                </div>
+
+                <div class="filter-group" data-view-switch="occupancyViews">
+                    <button class="tab-button active" data-view="chart">Chart View</button>
+                    <button class="tab-button" data-view="table">Table View</button>
+                </div>
+
+                <div id="occupancyViews">
+                    <div data-content-view="chart">
+                        <div class="chart-container">
+                            <canvas id="occupancyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div data-content-view="table" hidden>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Day 1</th>
+                                        <th>Day 2</th>
+                                        <th>Day 3</th>
+                                        <th>Day 4</th>
+                                        <th>Mean</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="occupancyTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <button class="tab-button" id="showOccupancyDetails">
+                        Show Detailed Statistics ↓
+                    </button>
+                </div>
+
+                <div id="occupancyDetails" hidden>
+                    <h3>Detailed Statistical Summary</h3>
+                    <p>
+                        Statistical measures computed from the
+                        four observation days for each time period.
+                    </p>
+
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Day 1</th>
+                                    <th>Day 2</th>
+                                    <th>Day 3</th>
+                                    <th>Day 4</th>
+                                    <th>Mean</th>
+                                    <th>Median</th>
+                                    <th>Mode</th>
+                                    <th>Frequency</th>
+                                    <th>Range</th>
+                                    <th>SD</th>
+                                </tr>
+                            </thead>
+                            <tbody id="occupancyDetailsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- DINING DURATION -->
+        <div data-tab-panel-group="dashboard" data-tab-panel="duration" hidden>
+
+            <div class="data-panel">
+                <span class="eyebrow">SURVEY RESULTS</span>
+                <h3>Dining Duration</h3>
+                <p>
+                    Explore how long students usually occupy a dining
+                    table during their meal.
+                </p>
+
+                <div class="data-grid">
+                    <div class="data-stat">
+                        <span>Mean</span>
+                        <strong>22.62 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Median</span>
+                        <strong>20 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Mode</span>
+                        <strong>30 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Range</span>
+                        <strong>35 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Standard Deviation</span>
+                        <strong>9.77</strong>
+                    </div>
+                </div>
+
+                <div class="filter-group" data-view-switch="durationViews">
+                    <button class="tab-button active" data-view="chart">Chart View</button>
+                    <button class="tab-button" data-view="table">Table View</button>
+                </div>
+
+                <div id="durationViews">
+                    <div data-content-view="chart">
+                        <div class="chart-container">
+                            <canvas id="durationChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div data-content-view="table" hidden>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Dining Duration</th>
+                                        <th>Frequency</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="durationTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- WAITING TIME -->
+        <div data-tab-panel-group="dashboard" data-tab-panel="waiting" hidden>
+
+            <div class="data-panel">
+                <span class="eyebrow">SURVEY RESULTS</span>
+                <h3>Students' Waiting Time</h3>
+                <p>
+                    Explore how long students wait before finding
+                    an available dining table.
+                </p>
+
+                <div class="data-grid">
+                    <div class="data-stat">
+                        <span>Mean</span>
+                        <strong>5.42 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Median</span>
+                        <strong>5 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Mode</span>
+                        <strong>5 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Range</span>
+                        <strong>16 min</strong>
+                    </div>
+                    <div class="data-stat">
+                        <span>Standard Deviation</span>
+                        <strong>3.30</strong>
+                    </div>
+                </div>
+
+                <div class="filter-group" data-view-switch="waitingViews">
+                    <button class="tab-button active" data-view="chart">Chart View</button>
+                    <button class="tab-button" data-view="table">Table View</button>
+                </div>
+
+                <div id="waitingViews">
+                    <div data-content-view="chart">
+                        <div class="chart-container">
+                            <canvas id="waitingChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div data-content-view="table" hidden>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Waiting Time</th>
+                                        <th>Frequency</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="waitingTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span class="logo-mark">C</span>
+            <div>
+                <strong>Chasing Empty Tables</strong>
+                <p>A Seat for Everyone.</p>
+            </div>
+        </div>
+
+        <div class="footer-school">
+            Batangas State University – The National Engineering University<br>
+            Pablo Borbon Campus
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <span>Mathematics in the Modern World • Group 10</span>
+        <span>© 2026 Chasing Empty Tables</span>
+    </div>
+</footer>
+
+
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const occupancyBody = document.getElementById("occupancyTableBody");
+    const detailsBody = document.getElementById("occupancyDetailsBody");
+    const durationBody = document.getElementById("durationTableBody");
+    const waitingBody = document.getElementById("waitingTableBody");
+
+    const daySelect = document.getElementById("occupancyDay");
+
+    let occupancyChart = null;
+
+    /* OCCUPANCY TABLE */
+
+    function renderOccupancyTable() {
+        const day = daySelect.value;
+
+        occupancyBody.innerHTML = occupancyData.map(row => `
+            <tr>
+                <td>${row.time}</td>
+                ${row.days.map(value => `<td>${value}</td>`).join("")}
+                <td>${row.mean}</td>
+            </tr>
+        `).join("");
+    }
+
+    function renderOccupancyDetails() {
+        detailsBody.innerHTML = occupancyData.map(row => `
+            <tr>
+                <td>${row.time}</td>
+                ${row.days.map(value => `<td>${value}</td>`).join("")}
+                <td>${row.mean}</td>
+                <td>${row.median}</td>
+                <td>${row.mode}</td>
+                <td>${row.frequency}</td>
+                <td>${row.range}</td>
+                <td>${row.sd}</td>
+            </tr>
+        `).join("");
+    }
+
+    /* OCCUPANCY CHART */
+
+    function renderOccupancyChart() {
+
+        const day = daySelect.value;
+        const selectedData = getOccupancyData(day);
+
+        const labels = selectedData.map(row => row.time);
+        const values = selectedData.map(row => row.value);
+
+        if (occupancyChart) {
+            occupancyChart.destroy();
+        }
+
+        occupancyChart = new Chart(
+            document.getElementById("occupancyChart"),
+            {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: day === "mean"
+                            ? "Four-day Mean Occupancy"
+                            : "Occupied Tables",
+                        data: values,
+                        borderColor: "#9F2638",
+                        backgroundColor: "rgba(159,38,56,0.12)",
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: "#9F2638"
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 37,
+                            title: {
+                                display: true,
+                                text: "Occupied Tables"
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Observation Time"
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: "bottom"
+                        }
+                    }
+                }
+            }
+        );
+    }
+
+    daySelect.addEventListener("change", function () {
+        renderOccupancyTable();
+        renderOccupancyChart();
+    });
+
+    /* DETAILED STATISTICS TOGGLE */
+
+    document.getElementById("showOccupancyDetails")
+        .addEventListener("click", function () {
+
+            const details = document.getElementById("occupancyDetails");
+
+            details.hidden = !details.hidden;
+
+            this.textContent = details.hidden
+                ? "Show Detailed Statistics ↓"
+                : "Hide Detailed Statistics ↑";
+        });
+
+
+    /* DINING DURATION */
+
+    durationBody.innerHTML = diningDurationData.map(row => `
+        <tr>
+            <td>${row.duration} minutes</td>
+            <td>${row.frequency}</td>
+            <td>${row.percentage}%</td>
+        </tr>
+    `).join("");
+
+    const durationChart = new Chart(
+        document.getElementById("durationChart"),
+        {
+            type: "bar",
+            data: {
+                labels: getDiningDurationGrouped().map(row => row.label),
+                datasets: [{
+                    label: "Number of Respondents",
+                    data: getDiningDurationGrouped().map(row => row.frequency),
+                    backgroundColor: "#9F2638",
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: "Frequency"
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Dining Duration"
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        }
+    );
+
+
+    /* WAITING TIME */
+
+    waitingBody.innerHTML = waitingTimeData.map(row => `
+        <tr>
+            <td>${row.minutes} minutes</td>
+            <td>${row.frequency}</td>
+            <td>${row.percentage}%</td>
+        </tr>
+    `).join("");
+
+    const waitingChart = new Chart(
+        document.getElementById("waitingChart"),
+        {
+            type: "bar",
+            data: {
+                labels: getWaitingTimeGrouped().map(row => row.label),
+                datasets: [{
+                    label: "Number of Respondents",
+                    data: getWaitingTimeGrouped().map(row => row.frequency),
+                    backgroundColor: "#9F2638",
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: "Frequency"
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Waiting Time"
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        }
+    );
+
+
+    /* INITIAL RENDER */
+
+    renderOccupancyTable();
+    renderOccupancyDetails();
+    renderOccupancyChart();
+
+});
+</script>
+
+</body>
+</html>
