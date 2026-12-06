@@ -235,3 +235,88 @@ function getWaitingTimeGrouped() {
         { label: "16–20 min", frequency: 1 }
     ];
 }
+
+/* =========================================
+   WEBSITE EDITOR CONNECTION
+   Loads saved content from Google Apps Script
+   ========================================= */
+
+const WEBSITE_EDITOR_URL =
+    "https://script.google.com/macros/s/AKfycbxdeePbVN9myO5wV7F57-naMw9N9HOzql3Tz9xOe3u2NOHwuJNdMwYQoZx1ZJTDwjIpCA/exec";
+
+function loadWebsiteContent() {
+
+    const callbackName =
+        "websiteContentCallback_" + Date.now();
+
+    const script = document.createElement("script");
+
+    window[callbackName] = function(content) {
+
+        if (!content || typeof content !== "object") {
+            console.warn("Website content could not be loaded.");
+            return;
+        }
+
+        // Update editable text
+        document.querySelectorAll("[data-content-key]")
+            .forEach(element => {
+
+                const key = element.dataset.contentKey;
+
+                if (content[key] === undefined) return;
+
+                if (
+                    element.tagName === "INPUT" ||
+                    element.tagName === "TEXTAREA"
+                ) {
+                    element.value = content[key];
+                } else {
+                    element.textContent = content[key];
+                }
+
+            });
+
+        // Update editable images
+        document.querySelectorAll("[data-image-key]")
+            .forEach(element => {
+
+                const key = element.dataset.imageKey;
+                const imageUrl = content[key];
+
+                if (!imageUrl) return;
+
+                if (element.tagName === "IMG") {
+                    element.src = imageUrl;
+                } else {
+                    element.style.backgroundImage =
+                        `url("${imageUrl}")`;
+                }
+
+            });
+
+        // Remove the temporary JSONP callback
+        delete window[callbackName];
+        script.remove();
+
+        console.log("Website content loaded successfully.");
+
+    };
+
+    script.onerror = function() {
+        console.error("Unable to connect to the Website Editor.");
+        delete window[callbackName];
+        script.remove();
+    };
+
+    script.src =
+        WEBSITE_EDITOR_URL +
+        "?action=content&callback=" +
+        callbackName;
+
+    document.body.appendChild(script);
+}
+
+
+// Load saved content when the page is ready
+document.addEventListener("DOMContentLoaded", loadWebsiteContent);
