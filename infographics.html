@@ -36,7 +36,7 @@
 
 <main>
 
-    <!-- PAGE INTRO - CONNECTED TO WEBSITE EDITOR -->
+    <!-- PAGE INTRO -->
     <section class="page-hero" data-image-key="infographics_image">
         <span class="eyebrow">AWARENESS • CONSIDERATION • SHARED RESPONSIBILITY</span>
         <h1 data-content-key="infographics_heading">Small Acts. Shared Spaces.</h1>
@@ -211,49 +211,55 @@
         </div>
 
         <!-- QR CODE SECTION -->
-        <section class="data-panel" style="margin-top:35px;">
+        <section class="data-panel qr-section" style="margin-top:35px;">
             <span class="eyebrow">DIGITAL TABLE TRACKER</span>
             <h3>Check table availability.</h3>
             <p>
                 Use the digital Table Tracker to view the recorded
-                occupancy status of the dining area. Table-specific
-                QR codes can also be placed on the campaign tent cards
-                or laminated reminders.
+                occupancy status of the dining area. Scan the QR code
+                below to access the tracking system conveniently.
             </p>
 
-            <div class="info-grid" style="margin-top:25px;">
+            <div class="info-grid qr-grid" style="margin-top:25px;">
 
-                <div class="info-card" style="text-align:center;">
-                    <div style="
-                        width:145px;
-                        height:145px;
-                        margin:0 auto 20px;
-                        background:#F5E8E9;
-                        border:2px dashed #9F2638;
-                        border-radius:10px;
-                        display:flex;
-                        justify-content:center;
-                        align-items:center;
-                        color:#9F2638;
-                        font-size:13px;
-                        font-weight:bold;
-                    ">
-                        QR CODE<br>PLACEHOLDER
+                <!-- QR CODE DISPLAY -->
+                <div class="info-card qr-display-card">
+
+                    <div class="qr-code-wrapper">
+
+                        <!-- Uploaded QR code appears here -->
+                        <img
+                            id="tableQrImage"
+                            data-content-image-key="infographics_qr_image"
+                            src=""
+                            alt="Digital Table Tracker QR Code"
+                            hidden
+                        >
+
+                        <!-- Visible until a QR code is uploaded -->
+                        <div class="qr-placeholder" data-qr-fallback>
+                            <strong>QR CODE</strong>
+                            <span>PLACEHOLDER</span>
+                        </div>
+
                     </div>
 
                     <h3>Table QR Code</h3>
-                    <p>
-                        Placeholder for the actual table-specific
-                        QR code. Replace this with the assigned
-                        QR code once the links are finalized.
+                    <p class="qr-code-caption">
+                        Scan this code to access the digital
+                        Table Tracker. The QR code can be updated
+                        anytime through the Website Editor.
                     </p>
+
                 </div>
 
-                <div class="info-card" style="display:flex;flex-direction:column;justify-content:center;">
+                <!-- TRACKER LINK -->
+                <div class="info-card qr-tracker-card">
                     <h3>Explore the Tracker</h3>
                     <p>
                         Visit the digital tracking system to access
-                        the table occupancy information.
+                        the table occupancy information and view
+                        the recorded availability of dining tables.
                     </p>
 
                     <a href="https://script.google.com/macros/s/AKfycbwMl2fZsjFRRVrqg-R_nwfHPj68GMEkQ9dRDG7wfgugnxSi9R6YGszTgzZGE_MHedhg/exec"
