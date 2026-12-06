@@ -37,10 +37,11 @@
 
 <main>
 
-    <section class="page-hero">
+    <!-- PAGE HERO - CONNECTED TO WEBSITE EDITOR -->
+    <section class="page-hero" data-image-key="dashboard_banner_image">
         <span class="eyebrow">DATA EXPLORATION</span>
-        <h1>Explore the Data.</h1>
-        <p>
+        <h1 data-content-key="dashboard_heading">Explore the Data.</h1>
+        <p data-content-key="dashboard_description">
             Discover what the numbers reveal about table occupancy,
             dining duration, and students' waiting time at the
             Gabriela Silang Building Canteen.
@@ -65,7 +66,6 @@
             <button class="tab-button" data-tab="duration">Dining Duration</button>
             <button class="tab-button" data-tab="waiting">Waiting Time</button>
         </div>
-
 
         <!-- OVERVIEW -->
         <div data-tab-panel-group="dashboard" data-tab-panel="overview">
@@ -148,7 +148,6 @@
                 </div>
             </div>
         </div>
-
 
         <!-- TABLE OCCUPANCY -->
         <div data-tab-panel-group="dashboard" data-tab-panel="occupancy" hidden>
@@ -241,7 +240,6 @@
             </div>
         </div>
 
-
         <!-- DINING DURATION -->
         <div data-tab-panel-group="dashboard" data-tab-panel="duration" hidden>
 
@@ -306,7 +304,6 @@
             </div>
 
         </div>
-
 
         <!-- WAITING TIME -->
         <div data-tab-panel-group="dashboard" data-tab-panel="waiting" hidden>
@@ -398,7 +395,6 @@
         <span>© 2026 Chasing Empty Tables</span>
     </div>
 </footer>
-
 
 <script src="script.js"></script>
 
@@ -525,7 +521,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 : "Hide Detailed Statistics ↑";
         });
 
-
     /* DINING DURATION */
 
     durationBody.innerHTML = diningDurationData.map(row => `
@@ -576,7 +571,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     );
 
-
     /* WAITING TIME */
 
     waitingBody.innerHTML = waitingTimeData.map(row => `
@@ -626,7 +620,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     );
-
 
     /* INITIAL RENDER */
 
