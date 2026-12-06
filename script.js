@@ -100,6 +100,9 @@ function loadWebsiteContent() {
             if (imageUrl && String(imageUrl).trim() !== "") {
                 element.style.backgroundImage =
                     `url("${String(imageUrl).trim()}")`;
+            } else {
+                // Clear previously saved image when the editor removes it
+                element.style.removeProperty("background-image");
             }
         });
     };
