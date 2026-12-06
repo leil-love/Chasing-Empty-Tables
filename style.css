@@ -214,10 +214,13 @@ img {
     gap: 65px;
     background: var(--blush);
     overflow: hidden;
+    position: relative;
 }
 
 .hero-content {
     max-width: 650px;
+    position: relative;
+    z-index: 1;
 }
 
 .hero h1 {
@@ -253,6 +256,7 @@ img {
     flex-direction: column;
     align-items: center;
     position: relative;
+    z-index: 1;
 }
 
 .hero-card {
@@ -319,6 +323,22 @@ img {
 .floating-note span {
     color: var(--gold);
     margin-right: 7px;
+}
+
+/* WEBSITE EDITOR: HERO IMAGE */
+.hero[data-image-key="home_banner_image"] {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    isolation: isolate;
+}
+
+.hero[data-image-key="home_banner_image"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(250, 249, 246, 0.84);
+    z-index: -1;
 }
 
 /* =========================================
@@ -556,6 +576,11 @@ img {
     right: 8%;
     top: 50%;
     transform: translateY(-50%);
+}
+
+/* Preserve campaign heading line breaks */
+.campaign-section h2 [data-content-key="home_campaign"] {
+    white-space: pre-line;
 }
 
 /* =========================================
@@ -1049,5 +1074,13 @@ img {
 
     .data-panel {
         padding: 20px;
+    }
+
+    .hero[data-image-key="home_banner_image"] {
+        background-position: center;
+    }
+
+    .hero[data-image-key="home_banner_image"]::before {
+        background: rgba(250, 249, 246, 0.88);
     }
 }
