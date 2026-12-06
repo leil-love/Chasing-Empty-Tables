@@ -236,6 +236,7 @@ function getWaitingTimeGrouped() {
     ];
 }
 
+
 /* =========================================
    WEBSITE EDITOR CONNECTION
    Loads saved content from Google Apps Script
@@ -243,6 +244,56 @@ function getWaitingTimeGrouped() {
 
 const WEBSITE_EDITOR_URL =
     "https://script.google.com/macros/s/AKfycbxdeePbVN9myO5wV7F57-naMw9N9HOzql3Tz9xOe3u2NOHwuJNdMwYQoZx1ZJTDwjIpCA/exec";
+
+
+/* FORMAT SPECIAL HEADINGS */
+
+function updateWebsiteText(element, key, value) {
+
+    // These two headings use | to separate the highlighted text.
+    if (key === "home_heading" || key === "home_campaign") {
+
+        const parts = String(value).split("|");
+        const firstPart = parts[0] || "";
+        const secondPart = parts.slice(1).join("|") || "";
+
+        // Find the existing highlighted span in the HTML.
+        const highlightedSpan = element.querySelector("span");
+
+        if (highlightedSpan) {
+
+            // Preserve the existing HTML and its styling.
+            let firstTextNode = Array.from(element.childNodes)
+                .find(node => node.nodeType === Node.TEXT_NODE);
+
+            if (!firstTextNode) {
+                firstTextNode = document.createTextNode("");
+                element.insertBefore(firstTextNode, highlightedSpan);
+            }
+
+            firstTextNode.nodeValue = firstPart;
+            highlightedSpan.textContent = secondPart;
+
+        } else {
+            // Fallback if the original HTML has no highlighted span.
+            element.textContent = firstPart + secondPart;
+        }
+
+        return;
+    }
+
+    // Normal editable text.
+    if (
+        element.tagName === "INPUT" ||
+        element.tagName === "TEXTAREA"
+    ) {
+        element.value = value;
+    } else {
+        element.textContent = value;
+    }
+
+}
+
 
 function loadWebsiteContent() {
 
@@ -255,10 +306,13 @@ function loadWebsiteContent() {
 
         if (!content || typeof content !== "object") {
             console.warn("Website content could not be loaded.");
+            delete window[callbackName];
+            script.remove();
             return;
         }
 
-        // Update editable text
+        /* UPDATE EDITABLE TEXT */
+
         document.querySelectorAll("[data-content-key]")
             .forEach(element => {
 
@@ -266,18 +320,13 @@ function loadWebsiteContent() {
 
                 if (content[key] === undefined) return;
 
-                if (
-                    element.tagName === "INPUT" ||
-                    element.tagName === "TEXTAREA"
-                ) {
-                    element.value = content[key];
-                } else {
-                    element.textContent = content[key];
-                }
+                updateWebsiteText(element, key, content[key]);
 
             });
 
-        // Update editable images
+
+        /* UPDATE EDITABLE IMAGES */
+
         document.querySelectorAll("[data-image-key]")
             .forEach(element => {
 
@@ -295,7 +344,9 @@ function loadWebsiteContent() {
 
             });
 
-        // Remove the temporary JSONP callback
+
+        /* REMOVE TEMPORARY JSONP CALLBACK */
+
         delete window[callbackName];
         script.remove();
 
@@ -303,11 +354,13 @@ function loadWebsiteContent() {
 
     };
 
+
     script.onerror = function() {
         console.error("Unable to connect to the Website Editor.");
         delete window[callbackName];
         script.remove();
     };
+
 
     script.src =
         WEBSITE_EDITOR_URL +
@@ -315,6 +368,7 @@ function loadWebsiteContent() {
         callbackName;
 
     document.body.appendChild(script);
+
 }
 
 
