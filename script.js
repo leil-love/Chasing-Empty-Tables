@@ -112,6 +112,34 @@ function loadWebsiteContent() {
                 element.style.removeProperty("background-image");
             }
         });
+
+        /* EDITABLE QR CODE IMAGE */
+        document.querySelectorAll("[data-content-image-key]").forEach(img => {
+            const key = img.dataset.contentImageKey;
+            const imageUrl = content[key];
+
+            const wrapper = img.parentElement;
+            const fallback = wrapper
+                ? wrapper.querySelector("[data-qr-fallback]")
+                : null;
+
+            if (imageUrl && String(imageUrl).trim() !== "") {
+                img.src = String(imageUrl).trim();
+                img.hidden = false;
+
+                if (fallback) {
+                    fallback.hidden = true;
+                }
+
+            } else {
+                img.removeAttribute("src");
+                img.hidden = true;
+
+                if (fallback) {
+                    fallback.hidden = false;
+                }
+            }
+        });
     };
 
     const script = document.createElement("script");
