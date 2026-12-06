@@ -1084,3 +1084,14 @@ img {
         background: rgba(250, 249, 246, 0.88);
     }
 }
+
+/* Homepage editable heading styling */
+.hero h1 > span[data-content-key="home_heading"] {
+    display: inline;
+    color: inherit;
+}
+
+.hero h1 > span[data-content-key="home_heading"] > span {
+    display: block;
+    color: #9F2638;
+}
